@@ -1,0 +1,30 @@
+﻿@model List<Color>
+
+<a class="btn btn-primary" asp-action="Create"> Create</a>
+<table id="recent-purchases-listing" class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Image</th>
+            <th>Actions</th>
+    </thead>
+    <tbody>
+        @foreach (Color color in Model)
+        {
+            <tr>
+                <td>@color.Id</td>
+                <td>@color.Name</td>
+                <td>@color.Description</td>
+                <td><img src="~/assets/images/@color.Image"></td>
+                <td>
+                    <a class="btn btn-secondary" asp-action="Update">Update</a>
+                    <a class="btn btn-danger" asp-action="Delete" asp-route-id="@color.Id">Delete</a>
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+</table>
